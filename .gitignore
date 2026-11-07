@@ -218,3 +218,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# DS340 Food Recognition Project
+
+# Datasets
+data/
+datasets/
+
+# Trained models and checkpoints
+models/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+
+# macOS files
+.DS_Store
