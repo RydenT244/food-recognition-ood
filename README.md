@@ -8,8 +8,10 @@ Open `notebooks/02_model_evaluation.ipynb` and run its cells in order.
 
 1. Obtain the trusted trained checkpoint from your teammate and put it at
    `models/food_cnn_8epochs.pth` (model files are excluded from Git).
-2. Install the notebook dependencies in your Python environment:
-   `pip install torch torchvision datasets numpy pandas scikit-learn matplotlib`.
+2. Install the notebook dependencies from the repository root in your Python
+   environment: `python -m pip install -r requirements.txt`. Select that environment
+   as your notebook's Python kernel. Versions are not pinned; the evaluation
+   notebook records the installed library versions with each run.
 3. Run from the repository root or the `notebooks` directory. Dataset access
    requires internet on the first run.
 
