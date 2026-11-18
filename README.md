@@ -2,6 +2,19 @@
 
 Food recognition with MobileNetV2 and experiments in unknown-food detection.
 
+## Fresh baseline training
+
+After installing `requirements.txt`, run `python scripts/train_baseline.py` from
+the repository root. This reuses Notebook 1's training cells with seed 42 and
+eight consecutive epochs, avoiding the notebook's stale epoch labels and result
+copies. It saves `models/food_cnn_8epochs.pth` and the epoch history and run
+metadata in `results/baseline_training/`. The checkpoint is a newly trained model,
+not a copy of the teammate's original weights. Running again replaces these files.
+
+This runner depends on Notebook 1's current cell layout. Review its selected cell
+indices if that notebook changes. The first run downloads pretrained weights and
+streams Food-101 training images.
+
 ## Known-food evaluation
 
 Open `notebooks/02_model_evaluation.ipynb` and run its cells in order.
@@ -21,6 +34,11 @@ By default this includes 250 images per known class (1,250 for the current five
 classes). It does not retrain the model or tune unknown-food rejection thresholds.
 Confirm the official validation split has not been used for training or model
 selection before treating it as a held-out test set.
+
+The current `unknown-detection` branch uses the first 20 official validation
+images per known class for rejection development. Exclude those images from
+final rejection evaluation, or move development to the internal training-split
+validation subset before selecting thresholds.
 
 Results go to `results/known_food_evaluation/`: overall metrics, per-class
 precision/recall/F1, predictions, confusion matrices, common confused pairs, and

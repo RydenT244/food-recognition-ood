@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "epochs": 8,
+  "known_classes": [
+    "pizza",
+    "sushi",
+    "hamburger",
+    "ramen",
+    "tacos"
+  ],
+  "training_images": 400,
+  "validation_images": 100,
+  "device": "mps",
+  "torch_version": "2.15.0",
+  "split": "100 images per known class from Food-101 train; stratified 80/20, random_state=42",
+  "note": "Fresh ImageNet initialization; eight consecutive epochs. Validation is not final test accuracy."
+}
