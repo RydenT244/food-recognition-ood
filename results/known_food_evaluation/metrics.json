@@ -1,0 +1,33 @@
+{
+  "dataset": "ethz/food101",
+  "dataset_revision_requested": "83488de741c1bd1ce27aa6a2b33e19c7bdf92ca9",
+  "dataset_builder_version": "0.0.0",
+  "split": "validation",
+  "known_classes": [
+    "pizza",
+    "sushi",
+    "hamburger",
+    "ramen",
+    "tacos"
+  ],
+  "max_images_per_class": null,
+  "is_full_known_class_test": true,
+  "test_count": 1150,
+  "accuracy": 0.931304347826087,
+  "mean_cross_entropy": 0.32927402040232784,
+  "macro_f1": 0.9313521268522754,
+  "checkpoint": "food_cnn_8epochs.pth",
+  "checkpoint_sha256": "709e437a9c9378454e076cf565dc7858354b5da49e665de61d21d3ada50485a7",
+  "reported_checkpoint_epoch": 8,
+  "device": "mps",
+  "python": "3.14.2",
+  "package_versions": {
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "datasets": "5.2.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  }
+}

@@ -8,3 +8,5 @@ scikit-learn
 matplotlib
 ipython
 ipykernel
+nbclient
+nbformat
