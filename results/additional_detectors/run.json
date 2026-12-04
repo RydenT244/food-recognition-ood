@@ -1,0 +1,40 @@
+{
+  "seed": 42,
+  "epochs": 8,
+  "revision": "83488de741c1bd1ce27aa6a2b33e19c7bdf92ca9",
+  "checkpoint_sha256": "709e437a9c9378454e076cf565dc7858354b5da49e665de61d21d3ada50485a7",
+  "known_classes": [
+    "pizza",
+    "sushi",
+    "hamburger",
+    "ramen",
+    "tacos"
+  ],
+  "unknown_development_classes": [
+    "pho",
+    "pad_thai"
+  ],
+  "other_training_classes": [
+    "apple_pie",
+    "french_fries",
+    "caesar_salad"
+  ],
+  "unknown_test_classes": [
+    "bibimbap"
+  ],
+  "known_test_images": 1150,
+  "unknown_test_images": 250,
+  "threshold_rule": "maximize development unknown recall subject to known false rejection <= 10%; ties minimize false rejection then maximize threshold",
+  "six_way_argmax": {
+    "known_accuracy": 0.8226086956521739,
+    "known_false_rejection": 0.13652173913043478,
+    "unknown_recall": 0.264
+  },
+  "torch_version": "2.15.0",
+  "limitations": [
+    "One final unknown category",
+    "Other head receives 300 additional labeled images",
+    "New heads use cached deterministic embeddings without horizontal-flip augmentation",
+    "Baseline is Michael fresh checkpoint, not Ryden original weights"
+  ]
+}

@@ -1,0 +1,12 @@
+# Training and evaluation dependencies; versions are recorded by the evaluation notebook.
+torch
+torchvision
+datasets
+numpy
+pandas
+scikit-learn
+matplotlib
+ipython
+ipykernel
+nbclient
+nbformat
