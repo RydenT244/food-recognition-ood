@@ -2,6 +2,121 @@
 
 Food recognition with MobileNetV2 and experiments in unknown-food detection.
 
+## Setup on your own laptop (macOS, Linux, or Windows)
+
+You create your own environment inside your clone. No personal username or folder
+path is required. Install Git, Python 3, and VS Code with its Python and Jupyter
+extensions first. The recorded experiment ran on macOS with Python 3.14.2; package
+availability and installation time can differ on other systems. A GPU is optional;
+the inference pipeline can use the CPU.
+
+### 1. Clone the branch containing the demo
+
+Run these commands in a **terminal**, from a folder where you keep projects:
+
+```sh
+git clone --branch food-recognition-pipeline https://github.com/RydenT244/food-recognition-ood.git
+cd food-recognition-ood
+```
+
+Already cloned? Open a terminal in that existing repository, then run
+`git fetch origin` and `git switch food-recognition-pipeline`. Preserve any local
+changes before switching. All setup commands below must run from the folder
+containing `requirements.txt`, `notebooks/`, and `scripts/`.
+
+### 2. Create a local environment and install packages
+
+**macOS / Linux terminal:**
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m ipykernel install --prefix .venv --name ds340 --display-name "DS340 project (.venv)"
+```
+
+**Windows PowerShell:**
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m ipykernel install --prefix .venv --name ds340 --display-name "DS340 project (.venv)"
+```
+
+If the Windows `py` launcher is unavailable but Python is installed, use
+`python -m venv .venv` for the first command. If a working project `.venv` already
+exists, skip creating it and install dependencies using its Python executable.
+These commands do not require activating the environment or changing PowerShell's
+execution policy. Each explicitly uses the project's Python.
+
+### 3. Obtain the trained model files
+
+**Cloning installs neither dependencies nor trained weights.** Request the evaluated
+model bundle from the project authors and place these four files in a `models/`
+folder directly inside the repository:
+
+```text
+food-recognition-ood/
+  models/
+    food_cnn_8epochs.pth
+    sigmoid_head.pth
+    other_head.pth
+    food_prototypes.npz
+  notebooks/
+    05_food_recognition_pipeline.ipynb
+  requirements.txt
+```
+
+These files are excluded from Git; no model-download link is currently published.
+Without them you can read the code and saved results, but cannot run image inference.
+Use the matching `results/additional_detectors/run.json` and `thresholds.json`
+provided in the repository. Do not substitute unrelated weights or rename another
+model to bypass a missing-file error. Notebook 5 checks baseline provenance and
+class order. Retraining can produce different weights and requires recalibrating
+the associated detectors; it is not necessary to use the shared evaluated bundle.
+
+### 4. Select the notebook kernel
+
+Open the cloned folder in VS Code, then open
+`notebooks/05_food_recognition_pipeline.ipynb`.
+
+1. Click the notebook's **kernel selector** in the upper-right corner.
+2. Choose **Select Another Kernel → Python Environments** and select this clone's
+   `.venv`. You may also select **DS340 project (.venv)** if listed.
+3. The interpreter should be `<your-clone>/.venv/bin/python` on macOS/Linux or
+   `<your-clone>\.venv\Scripts\python.exe` on Windows. Do not select a parent folder's
+   `.venv`, a global Python, or Conda base merely because its name looks familiar.
+4. Restart the kernel and run the environment-check cell below (in Notebook 5).
+   It calculates the expected path from your own clone and should print
+   **Environment ready**. Then run the remaining cells.
+
+If the environment is not listed, select its exact interpreter path using VS Code's
+Python interpreter selector, then select that environment in the notebook picker.
+The terminal's environment and notebook kernel are separate selections.
+
+### 5. Try an image
+
+Upload a JPEG or PNG, select a method, and click **Predict**. You can compare all
+five methods, or use the notebook's file-path alternative if upload widgets do not
+render. Rerun the widget cell after restarting the kernel: saved widget output alone
+is not a running demo. Uploaded images are processed locally.
+
+### Troubleshooting
+
+- **`requirements.txt` not found:** change into the cloned repository folder first.
+- **`No module named 'torch'`:** run the environment check. Choose the correct
+  notebook interpreter, install requirements with that interpreter, then restart.
+- **`command not found: import`:** Python code belongs in a notebook **Code** cell,
+  run with **Shift + Enter**, not in the terminal shell.
+- **Missing checkpoint/prototype file:** obtain the four matching files in step 3.
+- **Package installation fails:** check the installer error for Python/platform
+  compatibility; this project does not pin a universally tested environment.
+
+For optional command-line execution, after the setup above use
+`.venv/bin/python scripts/execute_notebook.py notebooks/05_food_recognition_pipeline.ipynb`
+on macOS/Linux, or
+`.\.venv\Scripts\python.exe scripts/execute_notebook.py notebooks/05_food_recognition_pipeline.ipynb`
+on Windows. This saves outputs; use a live notebook kernel to click the upload demo.
+
 ## Fresh baseline training
 
 After installing `requirements.txt`, run `python scripts/train_baseline.py` from
