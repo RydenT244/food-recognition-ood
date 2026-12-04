@@ -10,3 +10,4 @@ ipython
 ipykernel
 nbclient
 nbformat
+ipywidgets

@@ -70,3 +70,26 @@ To run the additional experiments directly, use
 `.venv/bin/python -u scripts/complete_experiments.py`. Feature caches live under
 ignored `data/`; model files remain under ignored `models/`. Head files need the
 matching baseline checkpoint, whose hash is saved with the results.
+
+## Image upload pipeline
+
+Open `notebooks/05_food_recognition_pipeline.ipynb`, select the **DS340 project
+(.venv)** kernel, and run all cells. Upload a JPEG/PNG, choose a method (or compare
+all five), and click **Predict**. A file-path alternative is included for viewers
+without widget support. Predictions use the saved development thresholds.
+
+The reusable interface is `FoodPipeline.predict_image(image, method='softmax')`
+in `scripts/food_pipeline.py`. It returns the final label, candidate class,
+rejection decision, unknown score and threshold. Images stay local and are not
+saved by the upload handler. This is an experimental demo; it can accept unknown
+foods or reject known ones.
+
+The pipeline needs the evaluated baseline, sigmoid and other checkpoints plus
+`models/food_prototypes.npz`. The latter is exported automatically from Notebook
+4's cached training embeddings on first use. All four model files are ignored by
+Git and must be shared separately. Keep `results/additional_detectors/run.json`
+and `thresholds.json` with those artifacts; checkpoint/class mismatches are rejected.
+
+Verify locally with `.venv/bin/python -m unittest discover -s tests -v` (requires
+the model files and Notebook 4's cached validation features). The parity check
+compares all 7,000 saved test decisions and their scores against the pipeline.
