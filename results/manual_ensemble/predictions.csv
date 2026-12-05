@@ -1,0 +1,61 @@
+category,actual_unknown,method,label,candidate_label,rejected,unknown_score,threshold,detection_correct,final_correct,unknown_votes,known_votes,rule
+pizza,False,softmax,sushi,sushi,False,0.16325515508651733,0.5123018622398376,True,False,,,
+pizza,False,euclidean,Unknown food,sushi,True,9.748196601867676,8.506158828735352,False,False,,,
+pizza,False,cosine,Unknown food,sushi,True,0.3974629044532776,0.3967510461807251,False,False,,,
+pizza,False,sigmoid,sushi,sushi,False,0.30263179540634155,0.7060532569885254,True,False,,,
+pizza,False,other,sushi,sushi,False,0.011510408483445644,0.5006309151649475,True,False,,,
+pizza,False,ensemble,sushi,sushi,False,,,True,False,2.0,3.0,Reject with at least 3 of 5 votes; accepted food label uses baseline softmax.
+sushi,False,softmax,Unknown food,sushi,True,0.544845700263977,0.5123018622398376,False,False,,,
+sushi,False,euclidean,sushi,sushi,False,6.752725601196289,8.506158828735352,True,True,,,
+sushi,False,cosine,sushi,sushi,False,0.24717313051223755,0.3967510461807251,True,True,,,
+sushi,False,sigmoid,sushi,sushi,False,0.5949749946594238,0.7060532569885254,True,True,,,
+sushi,False,other,sushi,sushi,False,0.16096298396587372,0.5006309151649475,True,True,,,
+sushi,False,ensemble,sushi,sushi,False,,,True,True,1.0,4.0,Reject with at least 3 of 5 votes; accepted food label uses baseline softmax.
+hamburger,False,softmax,hamburger,hamburger,False,0.06127876043319702,0.5123018622398376,True,True,,,
+hamburger,False,euclidean,hamburger,hamburger,False,5.729913711547852,8.506158828735352,True,True,,,
+hamburger,False,cosine,hamburger,hamburger,False,0.258944034576416,0.3967510461807251,True,True,,,
+hamburger,False,sigmoid,hamburger,hamburger,False,0.11042940616607666,0.7060532569885254,True,True,,,
+hamburger,False,other,hamburger,hamburger,False,0.01770504005253315,0.5006309151649475,True,True,,,
+hamburger,False,ensemble,hamburger,hamburger,False,,,True,True,0.0,5.0,Reject with at least 3 of 5 votes; accepted food label uses baseline softmax.
+ramen,False,softmax,ramen,ramen,False,0.019529104232788086,0.5123018622398376,True,True,,,
+ramen,False,euclidean,ramen,ramen,False,6.146538257598877,8.506158828735352,True,True,,,
+ramen,False,cosine,ramen,ramen,False,0.23162055015563965,0.3967510461807251,True,True,,,
+ramen,False,sigmoid,ramen,ramen,False,0.07037538290023804,0.7060532569885254,True,True,,,
+ramen,False,other,ramen,ramen,False,0.002548773307353258,0.5006309151649475,True,True,,,
+ramen,False,ensemble,ramen,ramen,False,,,True,True,0.0,5.0,Reject with at least 3 of 5 votes; accepted food label uses baseline softmax.
+tacos,False,softmax,tacos,tacos,False,0.10899698734283447,0.5123018622398376,True,True,,,
+tacos,False,euclidean,tacos,tacos,False,6.733492851257324,8.506158828735352,True,True,,,
+tacos,False,cosine,tacos,tacos,False,0.2902914881706238,0.3967510461807251,True,True,,,
+tacos,False,sigmoid,tacos,tacos,False,0.1933385729789734,0.7060532569885254,True,True,,,
+tacos,False,other,tacos,tacos,False,0.0860992968082428,0.5006309151649475,True,True,,,
+tacos,False,ensemble,tacos,tacos,False,,,True,True,0.0,5.0,Reject with at least 3 of 5 votes; accepted food label uses baseline softmax.
+dumplings,True,softmax,hamburger,hamburger,False,0.3199244737625122,0.5123018622398376,False,False,,,
+dumplings,True,euclidean,Unknown food,hamburger,True,8.60472583770752,8.506158828735352,True,True,,,
+dumplings,True,cosine,Unknown food,hamburger,True,0.4274764657020569,0.3967510461807251,True,True,,,
+dumplings,True,sigmoid,hamburger,hamburger,False,0.598662793636322,0.7060532569885254,False,False,,,
+dumplings,True,other,Unknown food,hamburger,True,0.5594585537910461,0.5006309151649475,True,True,,,
+dumplings,True,ensemble,Unknown food,hamburger,True,,,True,True,3.0,2.0,Reject with at least 3 of 5 votes; accepted food label uses baseline softmax.
+spaghetti_bolognese,True,softmax,Unknown food,ramen,True,0.6327738761901855,0.5123018622398376,True,True,,,
+spaghetti_bolognese,True,euclidean,Unknown food,ramen,True,10.805261611938477,8.506158828735352,True,True,,,
+spaghetti_bolognese,True,cosine,Unknown food,ramen,True,0.6702829003334045,0.3967510461807251,True,True,,,
+spaghetti_bolognese,True,sigmoid,ramen,ramen,False,0.6164972186088562,0.7060532569885254,False,False,,,
+spaghetti_bolognese,True,other,ramen,ramen,False,0.37657803297042847,0.5006309151649475,False,False,,,
+spaghetti_bolognese,True,ensemble,Unknown food,ramen,True,,,True,True,3.0,2.0,Reject with at least 3 of 5 votes; accepted food label uses baseline softmax.
+waffles,True,softmax,Unknown food,tacos,True,0.7571713924407959,0.5123018622398376,True,True,,,
+waffles,True,euclidean,tacos,tacos,False,6.791579723358154,8.506158828735352,False,False,,,
+waffles,True,cosine,Unknown food,tacos,True,0.4212620258331299,0.3967510461807251,True,True,,,
+waffles,True,sigmoid,Unknown food,hamburger,True,0.812289834022522,0.7060532569885254,True,True,,,
+waffles,True,other,Unknown food,tacos,True,0.61781907081604,0.5006309151649475,True,True,,,
+waffles,True,ensemble,Unknown food,tacos,True,,,True,True,4.0,1.0,Reject with at least 3 of 5 votes; accepted food label uses baseline softmax.
+edamame,True,softmax,Unknown food,sushi,True,0.5420019626617432,0.5123018622398376,True,True,,,
+edamame,True,euclidean,sushi,sushi,False,8.030261039733887,8.506158828735352,False,False,,,
+edamame,True,cosine,Unknown food,sushi,True,0.5601699352264404,0.3967510461807251,True,True,,,
+edamame,True,sigmoid,sushi,sushi,False,0.5612748265266418,0.7060532569885254,False,False,,,
+edamame,True,other,Unknown food,sushi,True,0.6925770044326782,0.5006309151649475,True,True,,,
+edamame,True,ensemble,Unknown food,sushi,True,,,True,True,3.0,2.0,Reject with at least 3 of 5 votes; accepted food label uses baseline softmax.
+lobster_bisque,True,softmax,ramen,ramen,False,0.07735937833786011,0.5123018622398376,False,False,,,
+lobster_bisque,True,euclidean,ramen,ramen,False,8.257454872131348,8.506158828735352,False,False,,,
+lobster_bisque,True,cosine,Unknown food,ramen,True,0.3974471688270569,0.3967510461807251,True,True,,,
+lobster_bisque,True,sigmoid,ramen,ramen,False,0.18239760398864746,0.7060532569885254,False,False,,,
+lobster_bisque,True,other,ramen,ramen,False,0.15487992763519287,0.5006309151649475,False,False,,,
+lobster_bisque,True,ensemble,ramen,ramen,False,,,False,False,1.0,4.0,Reject with at least 3 of 5 votes; accepted food label uses baseline softmax.

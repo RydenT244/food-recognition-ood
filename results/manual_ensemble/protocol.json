@@ -1,0 +1,20 @@
+{
+  "known": [
+    "pizza",
+    "sushi",
+    "hamburger",
+    "ramen",
+    "tacos"
+  ],
+  "unknown": [
+    "dumplings",
+    "spaghetti_bolognese",
+    "waffles",
+    "edamame",
+    "lobster_bisque"
+  ],
+  "split": "train",
+  "revision": "83488de741c1bd1ce27aa6a2b33e19c7bdf92ca9",
+  "selection": "101st train image per known class; first train image per unknown class",
+  "rule": "unknown if >=3/5 reject; known label from baseline; no tuning"
+}

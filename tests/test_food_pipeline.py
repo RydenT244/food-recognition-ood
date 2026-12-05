@@ -43,6 +43,15 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(v['rejected'],v['unknown_score']>v['threshold'])
             self.assertEqual(v['label'],'Unknown food' if v['rejected'] else v['candidate_label'])
 
+    def test_majority_vote(self):
+        from itertools import product
+        for flags in product([False, True], repeat=5):
+            decisions={m: dict(rejected=f, candidate_label='pizza') for m,f in zip(METHODS,flags)}
+            result=self.pipeline.majority_vote(decisions)
+            self.assertEqual(result['rejected'],sum(flags)>=3)
+            self.assertEqual(result['label'],'Unknown food' if sum(flags)>=3 else 'pizza')
+        with self.assertRaises(ValueError): self.pipeline.majority_vote({})
+
     def test_invalid_inputs(self):
         with self.assertRaises(ValueError): self.pipeline.predict_image(Image.new('RGB',(10,10)),'bad')
         with self.assertRaises(TypeError): self.pipeline.predict_image(None)

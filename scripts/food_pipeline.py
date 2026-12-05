@@ -113,7 +113,7 @@ class FoodPipeline:
     @torch.inference_mode()
     def predict_image(self, image, method='softmax'):
         """Accept a PIL image or path. method='all' returns the five decisions."""
-        if method not in (*METHODS,'all'):
+        if method not in (*METHODS,'all','ensemble'):
             raise ValueError(f'Method must be one of {METHODS} or all.')
         if isinstance(image,(str,Path)):
             with Image.open(image) as source: image=source.convert('RGB')
@@ -122,4 +122,19 @@ class FoodPipeline:
         x=self.transform(image.convert('RGB')).unsqueeze(0).to(self.device)
         features=self.model.features(x).mean((2,3)).cpu().numpy()
         result=self.predict_features(features)[0]
+        if method == 'ensemble':
+            return self.majority_vote(result)
         return result if method=='all' else result[method]
+
+    @staticmethod
+    def majority_vote(decisions):
+        """Five fixed binary votes; accepted labels come from the baseline CNN."""
+        if set(decisions) != set(METHODS):
+            raise ValueError('All five methods are required; no partial voting.')
+        votes = sum(bool(decisions[m]['rejected']) for m in METHODS)
+        rejected = votes >= 3
+        candidate = decisions['softmax']['candidate_label']
+        return dict(label='Unknown food' if rejected else candidate,
+                    candidate_label=candidate, rejected=rejected,
+                    unknown_votes=votes, known_votes=5-votes,
+                    rule='Reject with at least 3 of 5 votes; accepted food label uses baseline softmax.')

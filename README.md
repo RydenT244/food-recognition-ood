@@ -208,3 +208,17 @@ and `thresholds.json` with those artifacts; checkpoint/class mismatches are reje
 Verify locally with `.venv/bin/python -m unittest discover -s tests -v` (requires
 the model files and Notebook 4's cached validation features). The parity check
 compares all 7,000 saved test decisions and their scores against the pipeline.
+
+## Majority-vote ensemble and manual examples
+
+Notebook 5 now defaults to a binary majority-vote ensemble: at least three of
+five methods must reject for the final response to be `Unknown food`. An accepted
+image gets the baseline softmax food label. All five individual scores and
+thresholds remain visible. There is no tie with five methods, and missing methods
+cause an error rather than a partial vote. No model retraining is required.
+
+`scripts/manual_ensemble_experiment.py` runs a predeclared ten-image exploratory
+sample: one new example of each known class and five previously unused unknown
+categories. Results and source identifiers are in `results/manual_ensemble/`;
+original downloaded images are kept in ignored `data/manual_ensemble/`. This tiny
+sample illustrates behavior and does not establish population accuracy.

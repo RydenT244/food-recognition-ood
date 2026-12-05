@@ -1,0 +1,11 @@
+category,source_index,split,revision,path
+pizza,7600,train,83488de741c1bd1ce27aa6a2b33e19c7bdf92ca9,data/manual_ensemble/pizza.png
+sushi,67600,train,83488de741c1bd1ce27aa6a2b33e19c7bdf92ca9,data/manual_ensemble/sushi.png
+hamburger,2350,train,83488de741c1bd1ce27aa6a2b33e19c7bdf92ca9,data/manual_ensemble/hamburger.png
+ramen,1600,train,83488de741c1bd1ce27aa6a2b33e19c7bdf92ca9,data/manual_ensemble/ramen.png
+tacos,27850,train,83488de741c1bd1ce27aa6a2b33e19c7bdf92ca9,data/manual_ensemble/tacos.png
+dumplings,35250,train,83488de741c1bd1ce27aa6a2b33e19c7bdf92ca9,data/manual_ensemble/dumplings.png
+spaghetti_bolognese,75000,train,83488de741c1bd1ce27aa6a2b33e19c7bdf92ca9,data/manual_ensemble/spaghetti_bolognese.png
+waffles,45750,train,83488de741c1bd1ce27aa6a2b33e19c7bdf92ca9,data/manual_ensemble/waffles.png
+edamame,53250,train,83488de741c1bd1ce27aa6a2b33e19c7bdf92ca9,data/manual_ensemble/edamame.png
+lobster_bisque,44250,train,83488de741c1bd1ce27aa6a2b33e19c7bdf92ca9,data/manual_ensemble/lobster_bisque.png
