@@ -1,0 +1,5 @@
+,softmax,euclidean,cosine,sigmoid,other,ensemble_unknown
+bibimbap,0.296,0.12,0.292,0.12,0.132,0.1
+paella,0.444,0.136,0.408,0.188,0.232,0.176
+spring_rolls,0.544,0.256,0.516,0.328,0.564,0.436
+waffles,0.592,0.372,0.716,0.364,0.624,0.6
