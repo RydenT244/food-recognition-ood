@@ -72,7 +72,7 @@ matched-data comparison. New heads use deterministic cached features without
 horizontal flips, unlike the original baseline training. No claim is made about
 non-food images, production reliability, or general unknown recognition.
 
-## Deliverables and handoff
+## Deliverables
 
 - `notebooks/02_model_evaluation.ipynb`: executed known-food metrics and error plots.
 - `notebooks/04_additional_detectors.ipynb`: executed additional models and comparison.
@@ -81,8 +81,3 @@ non-food images, production reliability, or general unknown recognition.
 - `models/food_cnn_8epochs.pth`, `sigmoid_head.pth`, `other_head.pth`: local model files,
   intentionally excluded from Git. The head checkpoints require the matching frozen
   backbone; its SHA-256 is recorded in each checkpoint and `run.json`.
-
-The computational part of Michael's assigned work is complete. Agree with Ryden on
-this evaluation protocol and checkpoint, incorporate findings into the joint report,
-and build/verify the shared upload demo and presentation together. Do not retune on
-these final-test results; further model development needs a new untouched test set.
