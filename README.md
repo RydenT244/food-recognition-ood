@@ -222,3 +222,7 @@ sample: one new example of each known class and five previously unused unknown
 categories. Results and source identifiers are in `results/manual_ensemble/`;
 original downloaded images are kept in ignored `data/manual_ensemble/`. This tiny
 sample illustrates behavior and does not establish population accuracy.
+
+## AI use
+
+We used ai for the more complex parts parts of the code
